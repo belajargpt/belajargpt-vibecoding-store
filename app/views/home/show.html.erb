@@ -1,9 +1,52 @@
-<section class="py-12 text-center">
-  <p class="text-sm font-medium text-indigo-600 uppercase tracking-wider">Coming soon</p>
-  <h1 class="mt-4 text-3xl md:text-5xl font-bold tracking-tight">
-    KumpulanHook
+<% content_for :title, "KumpulanHook — 345 Hook Formula Siap Pakai untuk Content Creator" %>
+
+<section class="text-center py-8 md:py-12">
+  <p class="text-sm font-medium text-indigo-600 uppercase tracking-wider">Khusus TikTok &amp; Reels Creator</p>
+  <h1 class="mt-4 text-3xl md:text-5xl font-bold tracking-tight leading-tight">
+    345 Hook Formula + <br class="md:hidden">1,000+ Contoh Siap Pakai
   </h1>
-  <p class="mt-4 text-lg text-slate-600 max-w-prose mx-auto">
-    345 hook formula + 1,000+ contoh siap pakai untuk TikTok &amp; Reels creator. Rp 25.000 sekali bayar, akses selamanya.
+  <p class="mt-5 text-lg text-slate-600 max-w-xl mx-auto">
+    Berhenti stuck di 3 detik pertama video. Copy-paste hook yang terbukti menarik,
+    fill-in-the-blank sesuai topik kamu, posting.
+  </p>
+
+  <div class="mt-8 flex flex-col items-center gap-3">
+    <%= link_to new_registration_path,
+          class: "inline-block rounded-md bg-indigo-600 px-6 py-3 text-white font-semibold hover:bg-indigo-500 shadow-sm" do %>
+      Daftar &amp; Unlock Rp 25.000
+    <% end %>
+    <p class="text-xs text-slate-500">Sekali bayar · Akses selamanya · Tanpa langganan</p>
+  </div>
+</section>
+
+<section class="border-t border-slate-200 pt-10">
+  <div class="text-center">
+    <h2 class="text-2xl font-bold tracking-tight">Sneak Peek: 5 Hook Contoh</h2>
+    <p class="mt-2 text-sm text-slate-600">Di dalam kamu dapet 340 lagi, semua bisa di-search &amp; copy 1 klik.</p>
+  </div>
+
+  <%= render "preview" %>
+</section>
+
+<%= render "categories" %>
+
+<section class="mt-12 border-t border-slate-200 pt-10">
+  <div class="rounded-lg border border-slate-200 bg-slate-50 p-6 md:p-8">
+    <h2 class="text-xl font-bold tracking-tight">Cara Kerjanya</h2>
+    <ol class="mt-4 space-y-3 text-sm text-slate-700">
+      <li><strong>1. Daftar akun</strong> — email + password, 30 detik selesai.</li>
+      <li><strong>2. Bayar Rp 25.000</strong> — via QRIS, transfer bank, atau e-wallet (diproses Mayar).</li>
+      <li><strong>3. Akses langsung</strong> — library terbuka, akses selamanya, login kapan aja.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="mt-10 text-center">
+  <%= link_to new_registration_path,
+        class: "inline-block rounded-md bg-indigo-600 px-6 py-3 text-white font-semibold hover:bg-indigo-500 shadow-sm" do %>
+    Daftar &amp; Unlock Rp 25.000
+  <% end %>
+  <p class="mt-3 text-xs text-slate-500">
+    Udah punya akun? <%= link_to "Masuk di sini", new_session_path, class: "text-indigo-600 hover:underline" %>
   </p>
 </section>

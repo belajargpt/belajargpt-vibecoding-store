@@ -1,0 +1,17 @@
+<%# Category breakdown as social proof of breadth %>
+<div class="mt-12">
+  <h2 class="text-xl font-bold tracking-tight text-center">Terorganisir dalam 7 Kategori</h2>
+  <p class="mt-2 text-center text-sm text-slate-600">Tiap kategori punya hook dengan gaya berbeda — pilih yang paling pas dengan vibe konten kamu.</p>
+  <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
+    <% @category_counts.each do |name, count| %>
+      <div class="rounded-lg border border-slate-200 bg-white p-3 text-center">
+        <p class="text-xl font-bold text-slate-900"><%= count %></p>
+        <p class="text-xs text-slate-600 mt-0.5"><%= name %></p>
+      </div>
+    <% end %>
+    <div class="rounded-lg border-2 border-indigo-200 bg-indigo-50 p-3 text-center">
+      <p class="text-xl font-bold text-indigo-900"><%= @total_hooks %></p>
+      <p class="text-xs text-indigo-700 mt-0.5 font-medium">Total Hook</p>
+    </div>
+  </div>
+</div>
