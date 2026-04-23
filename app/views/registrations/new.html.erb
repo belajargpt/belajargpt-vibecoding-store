@@ -1,0 +1,41 @@
+<div class="max-w-md mx-auto">
+  <h1 class="text-3xl font-bold tracking-tight">Daftar</h1>
+  <p class="mt-2 text-slate-600">Bikin akun dulu, baru unlock akses Rp 25.000.</p>
+
+  <%= form_with model: @user, url: registration_path, class: "mt-6 space-y-4" do |form| %>
+    <% if @user.errors.any? %>
+      <div class="py-2 px-3 bg-red-50 text-red-600 rounded-lg text-sm">
+        <ul class="list-disc list-inside">
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :email_address, "Email", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username",
+            class: "mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+    </div>
+
+    <div>
+      <%= form.label :password, "Password", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", maxlength: 72,
+            class: "mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+      <p class="mt-1 text-xs text-slate-500">Minimum 8 karakter.</p>
+    </div>
+
+    <div>
+      <%= form.label :password_confirmation, "Konfirmasi Password", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: 72,
+            class: "mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+    </div>
+
+    <%= form.submit "Daftar", class: "w-full rounded-md bg-indigo-600 px-4 py-2.5 text-white font-medium hover:bg-indigo-500 cursor-pointer" %>
+  <% end %>
+
+  <p class="mt-6 text-sm text-slate-600 text-center">
+    Udah punya akun? <%= link_to "Masuk di sini", new_session_path, class: "text-indigo-600 font-medium hover:underline" %>
+  </p>
+</div>
