@@ -1,11 +1,51 @@
 class CheckoutsController < ApplicationController
   def create
-    # TODO(U7): integrate Mayar hosted checkout. For now this stub
-    # keeps the paywall CTA wired up end-to-end.
-    if Current.user.paid?
-      redirect_to hooks_path
-    else
-      redirect_to dashboard_path, alert: "Checkout belum aktif. Mayar integration dikerjakan di U7."
+    redirect_to hooks_path and return if Current.user.paid?
+
+    if (existing_link = reusable_existing_payment_link)
+      redirect_to existing_link, allow_other_host: true and return
     end
+
+    name = params[:name].to_s.strip.presence || fallback_name
+    mobile = params[:mobile].to_s.strip
+
+    unless valid_mobile?(mobile)
+      redirect_to dashboard_path, alert: "Nomor HP harus format 08xxxxxxxxxx" and return
+    end
+
+    payment = MayarClient.create_payment(
+      name: name,
+      email: Current.user.email_address,
+      mobile: mobile,
+      redirect_url: dashboard_url
+    )
+
+    Current.user.update!(mayar_transaction_id: payment.id, mayar_payment_link: payment.link)
+
+    redirect_to payment.link, allow_other_host: true
+  rescue MayarClient::Error => e
+    Rails.logger.error("Mayar checkout failed: #{e.message}")
+    redirect_to dashboard_path, alert: "Gagal memulai pembayaran. Coba lagi beberapa saat lagi."
+  end
+
+  private
+
+  def reusable_existing_payment_link
+    return nil if Current.user.mayar_transaction_id.blank?
+    return nil if Current.user.mayar_payment_link.blank?
+
+    status = MayarClient.fetch_payment_status(Current.user.mayar_transaction_id)
+    status.payable? ? Current.user.mayar_payment_link : nil
+  rescue MayarClient::Error => e
+    Rails.logger.warn("Existing Mayar payment unreachable, creating new one: #{e.message}")
+    nil
+  end
+
+  def fallback_name
+    Current.user.email_address.split("@").first.titleize
+  end
+
+  def valid_mobile?(mobile)
+    mobile.match?(/\A08\d{8,12}\z/)
   end
 end
