@@ -15,7 +15,14 @@ class HooksControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
   end
 
-  test "GET /hooks as authenticated user returns 200 with published hooks" do
+  test "GET /hooks as authenticated unpaid user redirects to dashboard paywall" do
+    unpaid = User.create!(email_address: "unpaid-for-hooks@example.com", password: "password123")
+    sign_in_as unpaid
+    get hooks_path
+    assert_redirected_to dashboard_path
+  end
+
+  test "GET /hooks as paid user returns 200 with published hooks" do
     sign_in_as @paid_user
     get hooks_path
     assert_response :success

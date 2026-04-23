@@ -1,4 +1,6 @@
 class HooksController < ApplicationController
+  before_action :require_paid
+
   def index
     @categories = Category.order(:name)
     @hooks = Hook.published.includes(:category).order(:position)
@@ -13,5 +15,12 @@ class HooksController < ApplicationController
       like = "%#{Hook.sanitize_sql_like(@query)}%"
       @hooks = @hooks.where("hook_formula LIKE :q COLLATE NOCASE OR description LIKE :q COLLATE NOCASE", q: like)
     end
+  end
+
+  private
+
+  def require_paid
+    return if Current.user&.paid?
+    redirect_to dashboard_path, alert: "Library akses aktif setelah pembayaran dikonfirmasi."
   end
 end

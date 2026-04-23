@@ -1,0 +1,37 @@
+<% content_for :title, "Unlock Access — KumpulanHook" %>
+
+<section class="max-w-md mx-auto text-center py-8">
+  <% if alert = flash[:alert] %>
+    <p class="py-2 px-3 bg-amber-50 mb-5 text-amber-800 font-medium rounded-lg"><%= alert %></p>
+  <% end %>
+
+  <p class="text-sm font-medium text-indigo-600 uppercase tracking-wider">Satu langkah lagi</p>
+  <h1 class="mt-3 text-3xl font-bold tracking-tight">
+    Unlock 345 Hook + 1,000+ Contoh
+  </h1>
+  <p class="mt-4 text-slate-600">
+    Bayar sekali, akses selamanya. Library lengkap dengan kategori, search, dan copy-paste 1 klik.
+  </p>
+
+  <div class="mt-8 rounded-lg border border-slate-200 p-6 bg-white">
+    <p class="text-4xl font-bold text-slate-900">Rp 25.000</p>
+    <p class="mt-1 text-sm text-slate-500">Sekali bayar · akses selamanya · tanpa langganan</p>
+
+    <%= button_to checkout_path, method: :post,
+          class: "mt-6 w-full rounded-md bg-indigo-600 px-4 py-3 text-white font-semibold hover:bg-indigo-500 cursor-pointer" do %>
+      Bayar Rp 25.000 Sekarang
+    <% end %>
+
+    <p class="mt-3 text-xs text-slate-500">
+      Pembayaran aman via Mayar · QRIS, transfer bank, e-wallet
+    </p>
+  </div>
+
+  <div class="mt-8 text-left text-sm text-slate-600 space-y-2">
+    <p>✓ 345 hook formula siap pakai</p>
+    <p>✓ 1,000+ contoh untuk inspirasi</p>
+    <p>✓ 7 kategori: Edukasi, Tantangan, Storytelling, Jualan, Emosi, Motivasi, Humor</p>
+    <p>✓ Search &amp; filter cepat</p>
+    <p>✓ Copy-paste 1 klik</p>
+  </div>
+</section>

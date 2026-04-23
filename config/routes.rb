@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   resource :session
   resource :registration, only: %i[ new create ]
+  resource :dashboard, only: %i[ show ]
+  resource :checkout, only: %i[ create ]
   resources :hooks, only: %i[ index ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
