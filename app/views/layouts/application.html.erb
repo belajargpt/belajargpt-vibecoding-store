@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title><%= content_for(:title) || "KumpulanHook — 345 Hook Siap Pakai untuk Content Creator" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="345 hook formula + 1,000+ contoh siap pakai untuk TikTok & Reels creator. Rp 25.000 sekali bayar, akses selamanya.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-white text-slate-900 antialiased">
+    <header class="border-b border-slate-200">
+      <div class="max-w-screen-md mx-auto px-4 py-4 flex items-center justify-between">
+        <%= link_to root_path, class: "text-lg font-bold tracking-tight" do %>
+          Kumpulan<span class="text-indigo-600">Hook</span>
+        <% end %>
+      </div>
+    </header>
+
+    <main class="max-w-screen-md mx-auto px-4 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>
