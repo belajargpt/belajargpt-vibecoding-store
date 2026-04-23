@@ -1,0 +1,9 @@
+testing:
+  code: TESTING24K
+  discount_amount: 24000
+  active: true
+
+inactive:
+  code: OLDPROMO
+  discount_amount: 5000
+  active: false

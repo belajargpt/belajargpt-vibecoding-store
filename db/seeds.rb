@@ -24,3 +24,12 @@ ActiveRecord::Base.transaction do
 end
 
 puts "Seed complete: #{Hook.count} hooks across #{Category.count} categories"
+
+# Test coupon — reduces Rp 25.000 → Rp 1.000 for payment flow testing.
+# Toggle `active: false` in production to disable.
+Coupon.find_or_initialize_by(code: "TESTING24K").tap do |c|
+  c.discount_amount = 24_000
+  c.active = true
+  c.save!
+end
+puts "Coupons seeded: #{Coupon.count} (active: #{Coupon.active.count})"
