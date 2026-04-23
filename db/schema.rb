@@ -10,7 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_23_115039) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_23_115407) do
+  create_table "categories", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_categories_on_name", unique: true
+    t.index ["slug"], name: "index_categories_on_slug", unique: true
+  end
+
+  create_table "hooks", force: :cascade do |t|
+    t.integer "category_id", null: false
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.text "hook_formula", null: false
+    t.integer "position"
+    t.boolean "published", default: true, null: false
+    t.string "reference_url"
+    t.datetime "updated_at", null: false
+    t.json "usage_examples"
+    t.index ["category_id"], name: "index_hooks_on_category_id"
+    t.index ["hook_formula"], name: "index_hooks_on_hook_formula", unique: true
+    t.index ["published"], name: "index_hooks_on_published"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "ip_address"
@@ -31,5 +55,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_23_115039) do
     t.index ["mayar_transaction_id"], name: "index_users_on_mayar_transaction_id", unique: true
   end
 
+  add_foreign_key "hooks", "categories"
   add_foreign_key "sessions", "users"
 end

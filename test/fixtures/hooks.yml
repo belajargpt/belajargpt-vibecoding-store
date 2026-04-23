@@ -1,0 +1,17 @@
+one:
+  hook_formula: "Fixture hook formula one [Variable]"
+  description: Fixture hook untuk test
+  usage_examples: '[{"variable": "contoh 1"}, {"variable": "contoh 2"}, {"variable": "contoh 3"}]'
+  position: 1
+  published: true
+  reference_url: ""
+  category: edukasi
+
+two:
+  hook_formula: "Fixture hook formula two [Variable]"
+  description: Fixture hook kedua
+  usage_examples: '[{"variable": "A"}, {"variable": "B"}, {"variable": "C"}]'
+  position: 2
+  published: false
+  reference_url: ""
+  category: humor
