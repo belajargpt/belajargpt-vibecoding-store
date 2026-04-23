@@ -10,8 +10,14 @@ class MayarClient
 
   PaymentRequest = Struct.new(:id, :link, keyword_init: true)
   PaymentStatus = Struct.new(:id, :link, :status, :amount, keyword_init: true) do
-    def paid? = status.to_s == "paid"
-    def payable? = %w[unpaid pending].include?(status.to_s)
+    # Mayar uses inconsistent casing across endpoints (webhook payload shows
+    # "SUCCESS" uppercase while GET /payment/{id} docs show "unpaid" lowercase).
+    # Normalize everything for robust matching.
+    PAID_VALUES = %w[paid success].freeze
+    PAYABLE_VALUES = %w[unpaid pending].freeze
+
+    def paid? = PAID_VALUES.include?(status.to_s.downcase)
+    def payable? = PAYABLE_VALUES.include?(status.to_s.downcase)
   end
 
   def self.create_payment(name:, email:, mobile:, redirect_url:, amount: PAYMENT_AMOUNT, description: PAYMENT_DESCRIPTION, expires_in: 24.hours)

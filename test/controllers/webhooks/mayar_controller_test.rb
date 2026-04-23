@@ -29,6 +29,22 @@ module Webhooks
       assert @user.reload.paid?
     end
 
+    test "status SUCCESS (Mayar uppercase variant) activates user" do
+      stub_status("SUCCESS") do
+        post webhook_path, params: payment_received("pay-001").to_json, headers: json_headers
+      end
+      assert_response :ok
+      assert @user.reload.paid?
+    end
+
+    test "status Paid (mixed case) activates user" do
+      stub_status("Paid") do
+        post webhook_path, params: payment_received("pay-001").to_json, headers: json_headers
+      end
+      assert_response :ok
+      assert @user.reload.paid?
+    end
+
     test "unpaid status does not activate user" do
       stub_status("unpaid") do
         post webhook_path, params: payment_received("pay-001").to_json, headers: json_headers
